@@ -14,14 +14,20 @@ from pathlib import Path
 MAX_CHARS = 160
 DEFAULT_OUTPUT = "/output/entry.txt"
 
-# The line is assembled from its beats: the advice, the automation, HR's counter-move, and the dental punchline.
+# The line is assembled from its beats: the advice, the automation,
+# HR's counter-move, and the dental punchline.
 OPENING = "'Work smarter, not harder,' they said"
-BEATS = ['so I automated my whole job; HR noticed, automated me', "and now my script has dental and I don't"]
+BEATS = [
+    "so I automated my whole job; HR noticed, automated me",
+    "and now my script has dental and I don't",
+]
+# Cues the joke cannot lose in a future edit.
+REQUIRED_CUES = ("Work smarter", "automated my whole job", "HR", "dental")
 
 
 def build_entry() -> str:
     """Assemble the entry line from its component beats."""
-    return f"{OPENING}, { ', '.join(BEATS) }."
+    return f"{OPENING}, {', '.join(BEATS)}."
 
 
 def validate(line: str) -> None:
@@ -37,7 +43,7 @@ def validate(line: str) -> None:
         raise ValueError("entry must be plain ASCII for safe judging")
     if line[-1] not in ".!?":
         raise ValueError("entry must end with sentence punctuation")
-    for cue in ['Work smarter', 'automated my whole job', 'HR', 'dental']:
+    for cue in REQUIRED_CUES:
         if cue not in line:
             raise ValueError(f"entry must keep the {cue!r} cue")
     if ".." in line or ",," in line or " :" in line:

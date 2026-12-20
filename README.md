@@ -15,4 +15,4 @@ python3 main.py                     # writes /output/entry.txt
 python3 main.py --output entry.txt  # writes somewhere else
 ```
 
-The program assembles the line from its beats, validates it (single line, plain ASCII, no stray whitespace, at most 160 characters), writes it with mode `0644`, and prints it. Standard library only.
+The program assembles the line from its beats, validates it (single line, plain ASCII, no stray whitespace, required joke cues present, at most 160 characters), writes it with mode `0644`, and prints it. Standard library only.
