@@ -46,8 +46,8 @@ def validate(line: str) -> None:
     for cue in REQUIRED_CUES:
         if cue not in line:
             raise ValueError(f"entry must keep the {cue!r} cue")
-    if ".." in line or ",," in line or " :" in line:
-        raise ValueError("entry must not contain doubled punctuation")
+    if ".." in line or ",," in line or " :" in line or " ;" in line or " ," in line:
+        raise ValueError("entry must not contain doubled or mis-spaced punctuation")
     if len(line) > MAX_CHARS:
         raise ValueError(
             f"entry is {len(line)} characters; maximum is {MAX_CHARS}"
